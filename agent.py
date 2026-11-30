@@ -11,15 +11,17 @@ import tools
 
 # TODO 1-3: add these rules to the prompt below.
 # 1. Call search_docs before answering a document question.
-# 2. Cite sources like [01-05_Attendance_And_Withdrawal.txt#3].
+# 2. Cite sources like [01-05_Attendance_And_Withdrawal.txt#3]
 # 3. Answer "{i_dont_know}" when the tools cannot help.
 SYSTEM_PROMPT = """You are a helpful assistant. Use the tools to answer questions.
 
 {tools}
 
 Rules:
-- Use a tool when it helps; otherwise answer directly.
-
+- When answering the questions follow the document provided and Alwayas call search_docs before final answer.
+- cite every document using the source format [FileName#Chunk_Id]
+- if the tools and documents doesnt provide the answer ,then answer with {i_don't_know}
+-don't invent any answer that aren't in the documents
 Reply with ONE JSON object and nothing else:
 - tool call: {"tool": "<tool name>", "args": {...}}
 - answer:    {"answer": "<your answer>"}
@@ -39,7 +41,10 @@ def parse_reply(text):
     data = json.loads(text[start:end + 1])
     if not isinstance(data, dict):
         raise ValueError("your JSON must be an object")
+   
     # TODO 4: also require an "answer" or a "tool" key.
+    if "answer" not in data and "tool" not in data:
+        raise ValueError("your JSON must contain an 'answer' or 'tool' key")
     return data
 
 
@@ -50,6 +55,8 @@ def log_event(event, **details):
     config.LOG_FILE.parent.mkdir(exist_ok=True)
     record = {"time": datetime.now().isoformat(timespec="seconds"), "event": event, **details}
     # TODO 5: append json.dumps(record) as one line to config.LOG_FILE.
+    with config.LOG_FILE.open("a", encoding="utf-8") as file:
+        file.write(json.dumps(record, ensure_ascii=False) + "\n")
 
 
 def run_conversation(question, *, system_prompt, history, max_steps, chat, parse_reply,
@@ -135,10 +142,13 @@ def run_agent(question, history=None):
     recent_history = (history or [])[-2 * config.MAX_HISTORY_TURNS:]
 
     def should_stop(started, result):
+        if time.monotonic() - started >= config.AGENT_TIMEOUT_SECONDS:
+          return "timeout"
         # TODO 6: return "timeout" when the configured task limit has elapsed.
         return None
 
     def execute_tool(action):
+        return tools.run_tool(action)
         # TODO 7: run the validated tool and return its output to the shared loop.
         raise NotImplementedError("TODO 7: run the validated tool and return its output")
 
