@@ -1,0 +1,15 @@
+EVERYDAY BANKING AND ACCOUNTING GUIDE - DIGITAL BANKING AND SECURITY
+
+1. Multi-Factor Authentication (MFA) and OTPs
+- Modern mobile and online banking platforms protect accounts using Multi-Factor Authentication (MFA), combining something the user knows (password or passcode), something the user has (registered smartphone or hardware token), or something the user is (biometric fingerprint or facial recognition).
+- One-Time Passwords (OTPs) sent via SMS or generated inside the banking app are used to authorize sensitive actions such as adding a new transfer beneficiary, resetting passwords, or approving online card transactions (3D Secure).
+- Banks never ask customers to share their OTP, PIN, or full card CVV over phone calls, WhatsApp, or email.
+
+2. Card Security Controls
+- Card Verification Value (CVV): The 3-digit security code on the back of a debit or credit card used to verify card-not-present online transactions.
+- Personal Identification Number (PIN): The 4-digit secret code required to authorize ATM withdrawals and physical point-of-sale chip transactions.
+- In-App Card Controls: Most banking apps allow cardholders to temporarily freeze/unfreeze a card, disable international or online payments, and customize daily spending limits.
+
+3. Procedures for Lost Cards or Unauthorized Transactions
+- If a debit or credit card is lost, stolen, or compromised, the cardholder should immediately freeze or permanently cancel the card through the mobile banking app or by calling the bank's 24/7 customer support hotline.
+- If an unrecognized or unauthorized charge appears on a bank or credit card statement, the customer must report and dispute the transaction promptly (typically within 30 to 60 days of the statement date) so the bank can investigate and issue a chargeback if fraud is confirmed.

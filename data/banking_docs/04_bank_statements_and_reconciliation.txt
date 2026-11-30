@@ -1,0 +1,21 @@
+EVERYDAY BANKING AND ACCOUNTING GUIDE - BANK STATEMENTS AND RECONCILIATION
+
+1. Components of a Bank Statement
+- A bank statement is an official summary of all account activity over a defined accounting period (typically one calendar month).
+- Key sections on a bank statement include:
+  a) Opening Balance: The account balance at the start of the statement period.
+  b) Credits (Deposits): Incoming funds such as salary deposits, incoming transfers, and merchant refunds, which increase the account balance.
+  c) Debits (Withdrawals): Outgoing funds such as card purchases, ATM withdrawals, bill payments, outgoing transfers, and bank fees, which decrease the account balance.
+  d) Closing Balance: The final posted balance at the end of the period (Opening Balance + Total Credits - Total Debits).
+
+2. Pending Transactions and Authorization Holds
+- A pending transaction occurs when a merchant authorizes a card payment or places a temporary security hold (common at hotels, car rental agencies, or fuel stations), but the final settlement file has not yet been posted by the merchant's bank.
+- Pending items reduce the available balance immediately to prevent overspending, and usually clear and post within 1 to 5 business days. If a merchant cancels an authorization, the hold expires and the funds return to the available balance.
+
+3. Basic Bank Reconciliation in Accounting
+- Bank reconciliation is the process of comparing an individual's or company's internal cash ledger against the official bank statement to verify accuracy and explain any discrepancies.
+- Common reasons why the internal cash book balance differs from the bank statement closing balance include:
+  a) Deposits in Transit: Cash or checks recorded in the internal ledger that have not yet been credited by the bank.
+  b) Outstanding Checks or Pending Payments: Payments issued and recorded internally that have not yet cleared the bank account.
+  c) Bank Service Charges or Automatic Deductions: Fees or direct debits shown on the bank statement that were not yet entered into internal records.
+  d) Recording Errors: Transposition errors or duplicate entries in internal bookkeeping that must be corrected.

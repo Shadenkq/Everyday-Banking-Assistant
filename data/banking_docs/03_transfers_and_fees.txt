@@ -1,0 +1,19 @@
+EVERYDAY BANKING AND ACCOUNTING GUIDE - TRANSFERS AND COMMON FEES
+
+1. Domestic and Instant Transfers
+- Domestic bank transfers move funds between bank accounts within the same country using the recipient's IBAN, mobile number, email, or national ID alias.
+- Instant payment systems (such as Sarie in Saudi Arabia) allow eligible local transfers between participating banks to settle 24/7 within seconds.
+- Instant transfers often have lower or zero fees for small-value transfers (for example, free up to 500 SAR, and a nominal fee such as 0.50 SAR to 1 SAR for larger instant transfers), subject to daily transfer limits.
+
+2. International Transfers (SWIFT)
+- International wire transfers use the SWIFT network to send funds across borders and convert between currencies.
+- Settlement typically takes 1 to 3 business days (and occasionally longer depending on weekends, public holidays, and intermediary banks).
+- Total costs for an international transfer may include:
+  a) Outgoing wire transfer fee charged by the sending bank.
+  b) Foreign exchange (FX) conversion spread between the market rate and the bank's exchange rate.
+  c) Correspondent (intermediary) or receiving bank handling fees, depending on whether the sender selects OUR (sender pays all fees), SHA (shared fees), or BEN (beneficiary pays fees).
+
+3. ATM and Common Banking Service Fees
+- Using an ATM operated by your own bank is generally free of charge.
+- Using an out-of-network domestic ATM is often free or low-cost under national ATM networks, whereas withdrawing cash at an international ATM abroad usually incurs a fixed international withdrawal fee plus a foreign currency conversion fee (typically 1.5% to 3%).
+- Other common service charges include returned check fees, official stamped bank certificate fees, and urgent card replacement fees.

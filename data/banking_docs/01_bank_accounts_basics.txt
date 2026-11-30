@@ -1,0 +1,20 @@
+EVERYDAY BANKING AND ACCOUNTING GUIDE - BANK ACCOUNTS BASICS
+
+1. Checking (Current) Accounts vs. Savings Accounts
+- Checking (Current) Account: Designed for everyday financial transactions such as receiving a monthly salary, paying utility bills, making point-of-sale and online card purchases, issuing checks, and sending bank transfers. Checking accounts allow frequent deposits and withdrawals and typically come with a linked debit card and an IBAN (International Bank Account Number).
+- Savings Account: Designed to hold money that is not needed for immediate daily spending. Savings accounts encourage setting funds aside for short-term or medium-term goals and may restrict the number of free monthly withdrawals or require maintaining a higher balance depending on the bank's terms.
+
+2. Minimum Balance Requirements and Maintenance Fees
+- Many standard checking and savings accounts specify a minimum daily or monthly average balance required to waive monthly account maintenance fees.
+- For example, if an account requires a minimum monthly balance of 1,000 SAR and the balance falls below that threshold during the statement period, a monthly maintenance fee (such as 10 SAR to 25 SAR) may be deducted according to the bank's published fee schedule.
+- Student accounts, payroll accounts, and basic digital accounts often waive minimum balance requirements entirely.
+
+3. Available Balance vs. Current (Ledger) Balance
+- Current (Ledger) Balance: The total amount of money recorded in the bank's accounting ledger after all fully settled (posted) transactions have been processed. It does not reflect pending authorizations that have not yet cleared.
+- Available Balance: The exact amount of money immediately available for withdrawal, card purchases, or outgoing transfers. It is calculated as:
+  Available Balance = Current (Ledger) Balance - Pending Authorizations - Account Holds.
+- Example: If your current (ledger) balance is 2,500 SAR and you just made a 300 SAR card purchase that is still pending settlement, your current balance remains 2,500 SAR while your available balance becomes 2,200 SAR.
+
+4. IBAN and Account Identification
+- An IBAN (International Bank Account Number) uniquely identifies an individual bank account domestically and internationally, reducing routing errors during transfers.
+- In Saudi Arabia, an IBAN consists of 24 characters starting with "SA" followed by two check digits, a two-digit bank identifier code, and the 18-digit account number.

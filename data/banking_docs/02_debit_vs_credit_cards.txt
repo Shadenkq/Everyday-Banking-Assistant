@@ -1,0 +1,20 @@
+EVERYDAY BANKING AND ACCOUNTING GUIDE - DEBIT CARDS VS. CREDIT CARDS
+
+1. Debit Cards
+- A debit card is linked directly to the cardholder's bank account (usually a checking or current account).
+- Whenever a purchase is made at a store or cash is withdrawn from an ATM, the funds are deducted directly from the customer's own available bank balance.
+- Spending with a debit card is strictly limited by the available balance in the linked account (plus any pre-approved overdraft facility, if applicable) as well as daily ATM withdrawal and point-of-sale spending limits.
+
+2. Credit Cards
+- A credit card provides a revolving line of credit granted by the issuing bank or financial institution up to an approved credit limit (for example, 10,000 SAR).
+- Card purchases are billed against the available credit limit rather than immediately deducting cash from the cardholder's checking account.
+- At the end of each monthly billing cycle, the issuer generates a credit card statement showing:
+  a) Total Statement Balance: The full amount owed for the billing period.
+  b) Minimum Payment Due: Typically 3% to 5% of the statement balance (or a fixed minimum amount such as 100 SAR), which must be paid by the due date to keep the account in good standing.
+  c) Payment Due Date: Usually 15 to 25 days after the statement closing date (known as the grace period).
+- Paying the full statement balance on or before the payment due date avoids finance charges or profit/interest fees on retail purchases.
+
+3. Key Accounting and Practical Differences
+- Source of Funds: Debit cards spend the account holder's existing cash asset; credit cards create a short-term liability repaid later.
+- Billing and Settlement: Debit transactions reduce cash immediately; credit transactions accumulate on a monthly billing statement.
+- Cash Advances: Withdrawing cash from an ATM using a credit card is treated as a cash advance, which typically incurs an immediate cash advance fee and begins accruing finance charges from the transaction date without a grace period.
