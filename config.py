@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parent  # the project folder (where this file is
 # ------------------------------------------------------------
 # "groq", "gemini", "openrouter" or "local" (a small open model run by Ollama)
 # Default: OpenRouter, using DeepSeek. See the "openrouter" entry below.
-LLM_PROVIDER = "openrouter"
+LLM_PROVIDER = "gemini"
 
 # All providers speak the same "OpenAI-compatible" API, so switching provider
 # only changes the address (base_url), the model name and which key to use.

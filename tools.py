@@ -98,6 +98,28 @@ def get_deadline(name):
     return f"{row['name']}: {day:%A %d %B %Y} ({days_left} days from today).{note}"
 
 
+# ---------------------------------------------------------------- tool 4: check available balance
+def check_available_balance(ledger_balance, pending_amount=0.0, holds_amount=0.0, currency='SAR'):
+    """Calculate available balance given ledger balance, pending transactions, and holds."""
+    available = float(ledger_balance) - float(pending_amount) - float(holds_amount)
+    return f"Available balance: {available:.2f} {currency} (Ledger: {ledger_balance}, Pending: {pending_amount}, Holds: {holds_amount})"
+
+
+# ---------------------------------------------------------------- tool 5: banking checklist
+def banking_checklist(scenario):
+    """Provide a step-by-step checklist for common banking procedures."""
+    scenarios = {
+        "lost_card": "1. Freeze/block your card immediately via mobile app or call. 2. Report the lost card to customer service. 3. Request a replacement card.",
+        "international_transfer": "1. Verify beneficiary IBAN and SWIFT/BIC code. 2. Check transfer fees and exchange rates. 3. Ensure sufficient available balance including fees. 4. Submit authorization code/OTP.",
+        "dispute_transaction": "1. Identify the transaction details (date, amount, merchant). 2. Contact merchant if applicable. 3. File a dispute claim via the banking app or support.",
+    }
+    key = scenario.strip().lower().replace(" ", "_")
+    for s_key in scenarios:
+        if s_key in key or key in s_key:
+            return scenarios[s_key]
+    return f"No specific checklist found for '{scenario}'. Available scenarios: {', '.join(scenarios.keys())}"
+
+
 # ---------------------------------------------------------------- the registry
 TOOLS = {
     "search_docs": {
@@ -115,6 +137,16 @@ TOOLS = {
         "description": "Look up the date of a named deadline or event, and how many days are left.",
         "args": {"name": str},
     },
+    "check_available_balance": {
+        "function": check_available_balance,
+        "description": "Calculate available balance given ledger balance, pending transactions, and holds.",
+        "args": {"ledger_balance": (int, float), "pending_amount": (int, float), "holds_amount": (int, float), "currency": str},
+    },
+    "banking_checklist": {
+        "function": banking_checklist,
+        "description": "Provide a step-by-step checklist for common banking procedures.",
+        "args": {"scenario": str},
+    },
 }
 
 
@@ -122,7 +154,7 @@ def describe_registry(registry):
     """Describe any registry with the standard tool metadata shape."""
     lines = []
     for name, tool in registry.items():
-        args = ", ".join(f"{arg}: {kind.__name__}" for arg, kind in tool["args"].items())
+        args = ", ".join(f"{arg}: {kind.__name__ if not isinstance(kind, tuple) else ' or '.join(k.__name__ for k in kind)}" for arg, kind in tool["args"].items())
         lines.append(f"- {name}({args}): {tool['description']}")
     return "\n".join(lines)
 
@@ -135,8 +167,36 @@ def describe_tools():
 def validate_call(call):
     """Check a tool call from the LLM before we run it.
     Returns None when it is fine, or an error message the LLM can read and fix."""
-    # TODO (Session 1): check the tool name, that args is a dict, and that the arguments match TOOLS
-    return None  # no checks yet: every call is accepted
+    if not isinstance(call, dict):
+        return "Tool call must be a dictionary."
+    if "tool" not in call:
+        return "Tool call missing 'tool' key."
+    tool_name = call["tool"]
+    if tool_name not in TOOLS:
+        return f"Unknown tool '{tool_name}'. Available tools: {list(TOOLS.keys())}"
+    if "args" not in call:
+        return f"Tool call missing 'args' key for tool '{tool_name}'."
+    args = call["args"]
+    if not isinstance(args, dict):
+        return f"'args' for tool '{tool_name}' must be a dictionary."
+    tool_spec = TOOLS[tool_name]
+    expected_args = tool_spec["args"]
+    for arg_name, expected_type in expected_args.items():
+        if arg_name not in args:
+            # Check if it has a default value in the function signature
+            import inspect
+            sig = inspect.signature(tool_spec["function"])
+            param = sig.parameters.get(arg_name)
+            if param is not None and param.default is inspect.Parameter.empty:
+                return f"Missing required argument '{arg_name}' for tool '{tool_name}'."
+            elif param is None:
+                return f"Missing required argument '{arg_name}' for tool '{tool_name}'."
+        else:
+            val = args[arg_name]
+            if not isinstance(val, expected_type):
+                type_names = expected_type.__name__ if not isinstance(expected_type, tuple) else ", ".join(t.__name__ for t in expected_type)
+                return f"Argument '{arg_name}' for tool '{tool_name}' must be of type {type_names}, got {type(val).__name__}."
+    return None
 
 
 def run_tool(call):
